@@ -93,7 +93,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav ul a:hover { background: var(--yellow); color: #0D0D12; }
 .nav ul li:last-child a { background: var(--ink); color: var(--bg); border-right: var(--b); }
 .nav ul li:last-child a:hover { background: var(--magenta); color: var(--on-magenta); }
-@media (max-width: 720px) { .nav ul li:not(:last-child) { display: none; } }
+.nav ul li.lang-li { display: flex; align-items: stretch; border-left: var(--b); }
+.nav .lang-btn { border: 0; background: transparent; color: var(--ink); font-family: var(--f-mono); font-size: 12px; font-weight: 700; letter-spacing: .06em; padding: 0 11px; min-height: 44px; cursor: pointer; }
+.nav .lang-btn + .lang-btn { border-left: 1px solid var(--rule); }
+.nav .lang-btn:hover { background: var(--yellow); color: #0D0D12; }
+.nav .lang-btn[aria-pressed="true"] { background: var(--magenta); color: var(--on-magenta); }
+@media (max-width: 720px) { .nav ul li:not(:last-child):not(.lang-li) { display: none; } }
 
 /* ---------- buttons ---------- */
 .btn { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; text-decoration: none; padding: 14px 22px; border: var(--b); background: var(--sheet); color: var(--ink); box-shadow: 4px 4px 0 var(--hard); cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; min-height: 48px; }
@@ -402,12 +407,16 @@ dialog.lb button:hover { background: #E6007E; }
   <div class="wrap">
     <a class="mark" href="#top"><i aria-hidden="true"></i>SRDS</a>
     <ul>
-      <li><a href="#brand-kit">Brand Kit</a></li>
-      <li><a href="#template">Template</a></li>
-      <li><a href="#motion">Motion</a></li>
-      <li><a href="#studi-kasus">Studi Kasus</a></li>
-      <li><a href="#tentang">Tentang</a></li>
-      <li><a href="#kontak">Hubungi Saya</a></li>
+      <li><a href="#brand-kit" data-i18n="navKit">Brand Kit</a></li>
+      <li><a href="#template" data-i18n="navTpl">Template</a></li>
+      <li><a href="#motion" data-i18n="navMotion">Motion</a></li>
+      <li><a href="#studi-kasus" data-i18n="navCase">Studi Kasus</a></li>
+      <li><a href="#tentang" data-i18n="navAbout">Tentang</a></li>
+      <li class="lang-li" role="group" aria-label="Pilih bahasa / Language">
+        <button type="button" class="lang-btn" data-lang="id" aria-pressed="true">ID</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </li>
+      <li><a href="#kontak" data-i18n="navContact">Hubungi Saya</a></li>
     </ul>
   </div>
 </nav>
@@ -417,12 +426,12 @@ dialog.lb button:hover { background: #E6007E; }
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <p class="kicker">Desainer Grafis <span>/</span> Kontributor VistaCreate &amp; Adobe Stock <span>/</span> Ciamis, ID</p>
+        <p class="kicker" data-i18n-html="heroKicker">Desainer Grafis <span>/</span> Kontributor VistaCreate &amp; Adobe Stock <span>/</span> Ciamis, ID</p>
         <h1><span>Saeful</span><span class="out">Rizki</span><span class="ds">DS.</span></h1>
-        <p class="lede">Desainer grafis dari Ciamis, Jawa Barat. Saya membuat template media sosial, poster, identitas brand, dan website. <span class="hl">200+ template saya sudah terjual</span> dan dipakai orang dari berbagai negara lewat VistaCreate.</p>
+        <p class="lede" data-i18n-html="heroLede">Desainer grafis dari Ciamis, Jawa Barat. Saya membuat template media sosial, poster, identitas brand, dan website. <span class="hl">200+ template saya sudah terjual</span> dan dipakai orang dari berbagai negara lewat VistaCreate.</p>
         <div class="hero-actions">
-          <a class="btn primary" href="#brand-kit">Lihat Karya <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn" href="#kontak">Ajak Kerja Sama</a>
+          <a class="btn primary" href="#brand-kit"><span data-i18n="ctaWorks">Lihat Karya</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn" href="#kontak" data-i18n="ctaCollab">Ajak Kerja Sama</a>
         </div>
       </div>
       <div class="scene" aria-label="Cuplikan karya dalam mockup">
@@ -432,8 +441,8 @@ dialog.lb button:hover { background: #E6007E; }
         <div class="m-phone phone-a">
           <div class="scr">
             <div class="profile">
-              <div class="ph"><span class="av">SR</span><div class="st"><div><b>200+</b>terjual</div><div><b>3</b>set</div><div><b>88</b>karya</div></div></div>
-              <div class="bio"><b>Saeful Rizki DS</b><br>Desainer grafis · template creator</div>
+              <div class="ph"><span class="av">SR</span><div class="st"><div><b>200+</b><span data-i18n="phSold">terjual</span></div><div><b>3</b><span data-i18n="phSets">set</span></div><div><b>88</b><span data-i18n="phWorks">karya</span></div></div></div>
+              <div class="bio"><b>Saeful Rizki DS</b><br><span data-i18n="phBio">Desainer grafis · template creator</span></div>
               <div class="g">
                 <img src="img/vc-128.jpg" alt=""><img src="img/vc-047.jpg" alt=""><img src="img/vc-003.jpg" alt="">
                 <img src="img/vc-062.jpg" alt=""><img src="img/vc-025.jpg" alt=""><img src="img/vc-127.jpg" alt="">
@@ -446,18 +455,18 @@ dialog.lb button:hover { background: #E6007E; }
         <div class="m-phone phone-b">
           <div class="scr">
             <img src="img/vc-117.jpg" width="405" height="720" alt="Template Instagram Story New Collection">
-            <div class="story-top"><div class="prog"><i></i><i></i><i></i></div><div class="sbar"><i></i>srds <span>2 j</span></div></div>
+            <div class="story-top"><div class="prog"><i></i><i></i><i></i></div><div class="sbar"><i></i>srds <span data-i18n="storyTime">2 j</span></div></div>
           </div>
         </div>
-        <div class="stamp" aria-hidden="true"><b>SOLD</b><span>200+ template</span></div>
+        <div class="stamp" aria-hidden="true"><b>SOLD</b><span data-i18n="stampSub">200+ template</span></div>
       </div>
     </div>
 
     <div class="stats">
-      <div class="stat"><b><span class="num" data-to="200">200</span><em>+</em></b><span>template terjual di marketplace VistaCreate</span></div>
-      <div class="stat"><b><span class="num" data-to="4">4</span></b><span>website perusahaan dirilis dalam 4 bulan</span></div>
-      <div class="stat"><b><em>+</em><span class="num" data-to="130">130</span>%</b><span>pertumbuhan followers Instagram klien</span></div>
-      <div class="stat"><b><span class="num" data-to="3">3</span><em>+</em></b><span>tahun berkarya di desain &amp; multimedia</span></div>
+      <div class="stat"><b><span class="num" data-to="200">200</span><em>+</em></b><span data-i18n="stat1">template terjual di marketplace VistaCreate</span></div>
+      <div class="stat"><b><span class="num" data-to="4">4</span></b><span data-i18n="stat2">website perusahaan dirilis dalam 4 bulan</span></div>
+      <div class="stat"><b><em>+</em><span class="num" data-to="130">130</span>%</b><span data-i18n="stat3">pertumbuhan followers Instagram klien</span></div>
+      <div class="stat"><b><span class="num" data-to="3">3</span><em>+</em></b><span data-i18n="stat4">tahun berkarya di desain &amp; multimedia</span></div>
     </div>
   </div>
 
@@ -465,8 +474,8 @@ dialog.lb button:hover { background: #E6007E; }
 
 <section class="wall" aria-labelledby="wall-h">
   <div class="wrap wall-head">
-    <h2 id="wall-h"><span class="count">133</span> desain di tab Sold.</h2>
-    <p>Semua karya yang berjalan di bawah ini sudah dibeli di VistaCreate. Arahkan kursor untuk menjeda.</p>
+    <h2 id="wall-h" data-i18n-html="wallTitle"><span class="count">133</span> desain di tab Sold.</h2>
+    <p data-i18n="wallSub">Semua karya yang berjalan di bawah ini sudah dibeli di VistaCreate. Arahkan kursor untuk menjeda.</p>
   </div>
   <div class="rows" id="wall"></div>
 </section>
@@ -475,8 +484,8 @@ dialog.lb button:hover { background: #E6007E; }
 <section class="block" id="brand-kit">
   <div class="wrap">
     <div class="head">
-      <div><span class="tag">Brand Kit Template</span><h2>Satu gaya, semua ukuran</h2></div>
-      <p class="lede">Tiga set template yang saya rancang sebagai satu sistem visual. Warna, tipografi, dan komposisinya konsisten, lalu disesuaikan ke tiap format: poster, story, feed, sampai cover event. Semua ukuran di setiap set sudah terjual.</p>
+      <div><span class="tag" data-i18n="kitTag">Brand Kit Template</span><h2 data-i18n="kitTitle">Satu gaya, semua ukuran</h2></div>
+      <p class="lede" data-i18n="kitLede">Tiga set template yang saya rancang sebagai satu sistem visual. Warna, tipografi, dan komposisinya konsisten, lalu disesuaikan ke tiap format: poster, story, feed, sampai cover event. Semua ukuran di setiap set sudah terjual.</p>
     </div>
     <div class="kits" id="kits"></div>
   </div>
@@ -485,23 +494,23 @@ dialog.lb button:hover { background: #E6007E; }
 <section class="block" id="template" style="padding-top:0">
   <div class="wrap">
     <div class="head">
-      <div><span class="tag">Template Marketplace</span><h2>Laku di pasar global</h2></div>
-      <p class="lede">70 pilihan dari 200+ template yang terjual di VistaCreate. Setiap desain lolos kurasi tim VistaCreate, lalu dibeli dan diedit ulang pengguna dari berbagai negara. Tiap karya ditampilkan di mockup sesuai formatnya.</p>
+      <div><span class="tag" data-i18n="tplTag">Template Marketplace</span><h2 data-i18n="tplTitle">Laku di pasar global</h2></div>
+      <p class="lede" data-i18n="tplLede">70 pilihan dari 200+ template yang terjual di VistaCreate. Setiap desain lolos kurasi tim VistaCreate, lalu dibeli dan diedit ulang pengguna dari berbagai negara. Tiap karya ditampilkan di mockup sesuai formatnya.</p>
     </div>
     <div class="chips" role="group" aria-label="Filter kategori" id="chips"></div>
     <div class="board" id="board"></div>
     <div class="more"><button class="btn" id="more" type="button">Tampilkan lebih banyak</button></div>
-    <div class="note"><strong>Status: Sold.</strong> Semua karya di bagian ini sudah terjual sebagai template di VistaCreate.</div>
+    <div class="note" data-i18n-html="tplNote"><strong>Status: Sold.</strong> Semua karya di bagian ini sudah terjual sebagai template di VistaCreate.</div>
   </div>
 </section>
 
 <section class="block motion" id="motion">
   <div class="wrap">
     <div class="head">
-      <div><span class="tag">Adobe Stock</span><h2>Ilustrasi yang bergerak</h2></div>
+      <div><span class="tag">Adobe Stock</span><h2 data-i18n="motionTitle">Ilustrasi yang bergerak</h2></div>
       <div style="display:grid;gap:18px;justify-items:start">
-        <p class="lede">Selain template, saya juga kontributor motion graphic di Adobe Stock. Animasi loop vertikal siap pakai untuk Reels dan Story: Ramadan, Imlek, Natal, Valentine, sampai suasana musim dingin. Ini sebagian kecilnya.</p>
-        <a class="btn" href="https://stock.adobe.com/ca/contributor/212251900/Saeful" target="_blank" rel="noopener">Lihat semua di Adobe Stock <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="lede" data-i18n="motionLede">Selain template, saya juga kontributor motion graphic di Adobe Stock. Animasi loop vertikal siap pakai untuk Reels dan Story: Ramadan, Imlek, Natal, Valentine, sampai suasana musim dingin. Ini sebagian kecilnya.</p>
+        <a class="btn" href="https://stock.adobe.com/ca/contributor/212251900/Saeful" target="_blank" rel="noopener"><span data-i18n="motionCta">Lihat semua di Adobe Stock</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
     <div class="anims" id="anims"></div>
@@ -515,23 +524,23 @@ dialog.lb button:hover { background: #E6007E; }
 <section class="block case" id="studi-kasus">
   <div class="wrap">
     <div class="head">
-      <div><span class="tag">Studi Kasus</span><h2>CV. FTB Family Trans</h2></div>
-      <p class="lede">Perusahaan travel di Priangan Timur dengan beberapa merek layanan. Saya memegang identitas visual, website, dan konten media sosialnya selama hampir satu tahun.</p>
+      <div><span class="tag" data-i18n="caseTag">Studi Kasus</span><h2>CV. FTB Family Trans</h2></div>
+      <p class="lede" data-i18n="caseLede">Perusahaan travel di Priangan Timur dengan beberapa merek layanan. Saya memegang identitas visual, website, dan konten media sosialnya selama hampir satu tahun.</p>
     </div>
     <div class="case-intro">
       <div class="case-text">
-        <p>Tantangannya: empat merek travel (FTB Family Trans, Butuh Travel, Travel Priangan Timur, dan Best Moment Travel) harus tampil beda tapi tetap terasa satu keluarga, dan semuanya perlu bisa dipesan lewat website.</p>
+        <p data-i18n="caseP">Tantangannya: empat merek travel (FTB Family Trans, Butuh Travel, Travel Priangan Timur, dan Best Moment Travel) harus tampil beda tapi tetap terasa satu keluarga, dan semuanya perlu bisa dipesan lewat website.</p>
         <ul>
-          <li>Merancang logo, kop surat, kartu nama, dan amplop untuk Travel Priangan Timur dan Butuh Travel</li>
-          <li>Mendesain dan membangun 4 website dengan WordPress &amp; Elementor, dari konsep UI sampai online</li>
-          <li>Membuat konten feed dan kampanye musiman seperti Mudik Asik dan Promo Mudik</li>
-          <li>Menulis 300+ artikel SEO yang membawa banyak kata kunci ke halaman pertama Google</li>
+          <li data-i18n="caseLi1">Merancang logo, kop surat, kartu nama, dan amplop untuk Travel Priangan Timur dan Butuh Travel</li>
+          <li data-i18n="caseLi2">Mendesain dan membangun 4 website dengan WordPress &amp; Elementor, dari konsep UI sampai online</li>
+          <li data-i18n="caseLi3">Membuat konten feed dan kampanye musiman seperti Mudik Asik dan Promo Mudik</li>
+          <li data-i18n="caseLi4">Menulis 300+ artikel SEO yang membawa banyak kata kunci ke halaman pertama Google</li>
         </ul>
       </div>
       <div class="facts">
-        <div><b>4</b><span>merek &amp; website</span></div>
-        <div><b>300+</b><span>artikel SEO</span></div>
-        <div><b>2.300+</b><span>followers IG, naik dari 1.000</span></div>
+        <div><b>4</b><span data-i18n="fact1">merek &amp; website</span></div>
+        <div><b>300+</b><span data-i18n="fact2">artikel SEO</span></div>
+        <div><b>2.300+</b><span data-i18n="fact3">followers IG, naik dari 1.000</span></div>
       </div>
     </div>
     <div class="bento" id="case"></div>
@@ -541,8 +550,8 @@ dialog.lb button:hover { background: #E6007E; }
 <section class="block" id="lainnya">
   <div class="wrap">
     <div class="head">
-      <div><span class="tag">Proyek Klien &amp; Personal</span><h2>Poster, konten, merchandise</h2></div>
-      <p class="lede">Desain untuk UMKM, komunitas, dan brand lokal: promo produk, konten rental kostum, acara Ramadan, sampai kaos.</p>
+      <div><span class="tag" data-i18n="otherTag">Proyek Klien &amp; Personal</span><h2 data-i18n="otherTitle">Poster, konten, merchandise</h2></div>
+      <p class="lede" data-i18n="otherLede">Desain untuk UMKM, komunitas, dan brand lokal: promo produk, konten rental kostum, acara Ramadan, sampai kaos.</p>
     </div>
     <div class="duo" id="others"></div>
   </div>
@@ -552,32 +561,32 @@ dialog.lb button:hover { background: #E6007E; }
   <div class="wrap about-grid">
     <figure class="portrait" style="margin:0">
       <img src="img/me.jpg" width="978" height="1254" alt="Foto Saeful Rizki DS" loading="lazy">
-      <figcaption class="id"><span>Saeful Rizki DS</span><span>Ciamis, Jabar</span></figcaption>
+      <figcaption class="id"><span>Saeful Rizki DS</span><span data-i18n="portraitLoc">Ciamis, Jabar</span></figcaption>
     </figure>
     <div class="about-body">
-      <span class="tag" style="justify-self:start">Tentang Saya</span>
-      <p class="big">Saya terbiasa mendesain untuk <span class="hl">pasar</span>: template harus menarik di detik pertama, gampang diedit pembeli, dan tetap rapi di ukuran apa pun.</p>
-      <p class="lede">Lulusan Multimedia SMK Al Ihsan Pamarican dan peserta pelatihan Desain Komunikasi Visual (Kartu Prakerja, 2023). Selain desain grafis, saya juga membangun website WordPress, mengelola iklan Google &amp; Meta, dan memproduksi video dengan bantuan AI.</p>
+      <span class="tag" style="justify-self:start" data-i18n="aboutTag">Tentang Saya</span>
+      <p class="big" data-i18n-html="aboutBig">Saya terbiasa mendesain untuk <span class="hl">pasar</span>: template harus menarik di detik pertama, gampang diedit pembeli, dan tetap rapi di ukuran apa pun.</p>
+      <p class="lede" data-i18n="aboutLede">Lulusan Multimedia SMK Al Ihsan Pamarican dan peserta pelatihan Desain Komunikasi Visual (Kartu Prakerja, 2023). Selain desain grafis, saya juga membangun website WordPress, mengelola iklan Google &amp; Meta, dan memproduksi video dengan bantuan AI.</p>
       <div class="cols">
         <div>
-          <h3>Yang bisa saya kerjakan</h3>
+          <h3 data-i18n="srvHead">Yang bisa saya kerjakan</h3>
           <ul class="services">
-            <li>Template media sosial <span>IG, FB, Story</span></li>
-            <li>Poster &amp; flyer <span>cetak &amp; digital</span></li>
-            <li>Identitas brand <span>logo, stationery</span></li>
-            <li>Desain website <span>WordPress, Figma</span></li>
-            <li>Menu &amp; undangan <span>siap cetak</span></li>
-            <li>Konten video <span>Reels, Shorts, AI</span></li>
+            <li><span style="all:unset" data-i18n="srv1">Template media sosial</span> <span>IG, FB, Story</span></li>
+            <li><span style="all:unset" data-i18n="srv2">Poster &amp; flyer</span> <span data-i18n="srv2Sub">cetak &amp; digital</span></li>
+            <li><span style="all:unset" data-i18n="srv3">Identitas brand</span> <span data-i18n="srv3Sub">logo, stationery</span></li>
+            <li><span style="all:unset" data-i18n="srv4">Desain website</span> <span>WordPress, Figma</span></li>
+            <li><span style="all:unset" data-i18n="srv5">Menu &amp; undangan</span> <span data-i18n="srv5Sub">siap cetak</span></li>
+            <li><span style="all:unset" data-i18n="srv6">Konten video</span> <span>Reels, Shorts, AI</span></li>
           </ul>
         </div>
         <div>
           <h3>Tools</h3>
           <div class="tools"><span>Photoshop</span><span>CorelDRAW</span><span>Figma</span><span>Canva</span><span>VistaCreate</span><span>CapCut</span><span>Alight Motion</span><span>WordPress</span><span>Elementor</span></div>
-          <h3 style="margin-top:28px">Perjalanan</h3>
+          <h3 style="margin-top:28px" data-i18n="expHead">Perjalanan</h3>
           <ol class="timeline">
-            <li><span class="mono">2023 – kini</span><div><b>Desainer template &amp; kreator konten</b><span>Freelance · kontributor VistaCreate, Adobe Stock &amp; Shutterstock</span></div></li>
+            <li><span class="mono" data-i18n="exp1Date">2023 – kini</span><div><b data-i18n="exp1Role">Desainer template &amp; kreator konten</b><span data-i18n="exp1Sub">Freelance · kontributor VistaCreate, Adobe Stock &amp; Shutterstock</span></div></li>
             <li><span class="mono">2022 – 2023</span><div><b>Multimedia &amp; Digital Marketing</b><span>CV. FTB Family Trans</span></div></li>
-            <li><span class="mono">2021</span><div><b>Staf Desain Grafis (PKL)</b><span>PT. Satu Visi Indocreative</span></div></li>
+            <li><span class="mono">2021</span><div><b data-i18n="exp3Role">Staf Desain Grafis (PKL)</b><span>PT. Satu Visi Indocreative</span></div></li>
           </ol>
         </div>
       </div>
@@ -592,34 +601,173 @@ dialog.lb button:hover { background: #E6007E; }
 
 <section class="contact" id="kontak">
   <div class="wrap">
-    <span class="tag">Kontak</span>
-    <h2>Punya proyek? <em>Ayo ngobrol.</em></h2>
-    <p class="lede">Untuk template, konten promo, identitas brand, atau website. Saya biasanya membalas dalam satu hari.</p>
+    <span class="tag" data-i18n="contactTag">Kontak</span>
+    <h2 data-i18n-html="contactTitle">Punya proyek? <em>Ayo ngobrol.</em></h2>
+    <p class="lede" data-i18n="contactLede">Untuk template, konten promo, identitas brand, atau website. Saya biasanya membalas dalam satu hari.</p>
     <div class="lines">
-      <div class="line"><span class="mono">Email</span><span class="val" id="v-email">fulzzz.ch@gmail.com</span><div class="row"><button class="mini solid" data-copy="v-email">Salin email</button></div></div>
-      <div class="line"><span class="mono">WhatsApp</span><span class="val" id="v-wa">+62 813-9535-8748</span><div class="row"><button class="mini solid" data-copy="v-wa">Salin nomor</button><a class="mini" href="https://wa.me/6281395358748" target="_blank" rel="noopener">Buka WhatsApp</a></div></div>
-      <div class="line"><span class="mono">Lokasi</span><span class="val">Ciamis, Jawa Barat</span><div class="row"><span class="mini" style="cursor:default">Bisa kerja remote</span></div></div>
+      <div class="line"><span class="mono">Email</span><span class="val" id="v-email">fulzzz.ch@gmail.com</span><div class="row"><button class="mini solid" data-copy="v-email" data-i18n="copyEmail">Salin email</button></div></div>
+      <div class="line"><span class="mono">WhatsApp</span><span class="val" id="v-wa">+62 813-9535-8748</span><div class="row"><button class="mini solid" data-copy="v-wa" data-i18n="copyPhone">Salin nomor</button><a class="mini" href="https://wa.me/6281395358748" target="_blank" rel="noopener" data-i18n="openWa">Buka WhatsApp</a></div></div>
+      <div class="line"><span class="mono" data-i18n="locLabel">Lokasi</span><span class="val" data-i18n="locVal">Ciamis, Jawa Barat</span><div class="row"><span class="mini" style="cursor:default" data-i18n="remoteBadge">Bisa kerja remote</span></div></div>
     </div>
   </div>
 </section>
-<footer><div class="wrap"><span>© <span id="yr">2026</span> Saeful Rizki DS</span><span class="mono">Desain grafis · Template · Identitas brand · Website</span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Saeful Rizki DS</span><span class="mono" data-i18n="footerTagline">Desain grafis · Template · Identitas brand · Website</span></div></footer>
 
 <dialog class="lb" id="lb" aria-label="Pratinjau karya">
   <img id="lb-img" alt="">
   <div class="bar">
     <p id="lb-cap"></p>
-    <div class="ctl"><button id="lb-prev" aria-label="Karya sebelumnya">←</button><button id="lb-next" aria-label="Karya berikutnya">→</button><button id="lb-close">Tutup</button></div>
+    <div class="ctl"><button id="lb-prev" aria-label="Karya sebelumnya">←</button><button id="lb-next" aria-label="Karya berikutnya">→</button><button id="lb-close" data-i18n="lbClose">Tutup</button></div>
   </div>
 </dialog>
 
 <script>
 (function () {
   const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-  const F = {
-    ig: ['IG Post','1080×1080'], igv: ['IG Vertikal','1080×1350'], st: ['IG Story','1080×1920'], fb: ['FB Post','940×788'],
-    po: ['Poster','18×24 in'], inv: ['Undangan','4.6×7.2 in'], menu: ['Menu','A4'], ban: ['Banner','Web'],
-    yt: ['YouTube Thumbnail','1280×720'], tw: ['Twitch Banner','1200×480']
+
+  // ---- bilingual dictionary (ID & EN) ----
+  const I18N = {
+    id: {
+      metaDesc: 'Portofolio desain grafis Saeful Rizki DS: template media sosial, poster, identitas brand, dan website.',
+      navKit: 'Brand Kit', navTpl: 'Template', navMotion: 'Motion', navCase: 'Studi Kasus', navAbout: 'Tentang', navContact: 'Hubungi Saya',
+      heroKicker: 'Desainer Grafis <span>/</span> Kontributor VistaCreate &amp; Adobe Stock <span>/</span> Ciamis, ID',
+      heroLede: 'Desainer grafis dari Ciamis, Jawa Barat. Saya membuat template media sosial, poster, identitas brand, dan website. <span class="hl">200+ template saya sudah terjual</span> dan dipakai orang dari berbagai negara lewat VistaCreate.',
+      ctaWorks: 'Lihat Karya', ctaCollab: 'Ajak Kerja Sama',
+      phSold: 'terjual', phSets: 'set', phWorks: 'karya', phBio: 'Desainer grafis · template creator', storyTime: '2 j', stampSub: '200+ template',
+      stat1: 'template terjual di marketplace VistaCreate',
+      stat2: 'website perusahaan dirilis dalam 4 bulan',
+      stat3: 'pertumbuhan followers Instagram klien',
+      stat4: 'tahun berkarya di desain & multimedia',
+      wallTitle: '<span class="count">133</span> desain di tab Sold.',
+      wallSub: 'Semua karya yang berjalan di bawah ini sudah dibeli di VistaCreate. Arahkan kursor untuk menjeda.',
+      kitTag: 'Brand Kit Template', kitTitle: 'Satu gaya, semua ukuran',
+      kitLede: 'Tiga set template yang saya rancang sebagai satu sistem visual. Warna, tipografi, dan komposisinya konsisten, lalu disesuaikan ke tiap format: poster, story, feed, sampai cover event. Semua ukuran di setiap set sudah terjual.',
+      kitSetPrefix: 'Set · ', kitSetSuffix: ' format',
+      tplTag: 'Template Marketplace', tplTitle: 'Laku di pasar global',
+      tplLede: '70 pilihan dari 200+ template yang terjual di VistaCreate. Setiap desain lolos kurasi tim VistaCreate, lalu dibeli dan diedit ulang pengguna dari berbagai negara. Tiap karya ditampilkan di mockup sesuai formatnya.',
+      tplNote: '<strong>Status: Sold.</strong> Semua karya di bagian ini sudah terjual sebagai template di VistaCreate.',
+      tplCaption: (t, n) => `${t} · template ${n} siap edit`,
+      chipAll: 'Semua',
+      moreText: (n, left) => `Tampilkan ${n} karya lagi (${left} tersisa)`,
+      motionTitle: 'Ilustrasi yang bergerak',
+      motionLede: 'Selain template, saya juga kontributor motion graphic di Adobe Stock. Animasi loop vertikal siap pakai untuk Reels dan Story: Ramadan, Imlek, Natal, Valentine, sampai suasana musim dingin. Ini sebagian kecilnya.',
+      motionCta: 'Lihat semua di Adobe Stock',
+      motionMeta: 'Animasi vertikal · Adobe Stock',
+      caseTag: 'Studi Kasus',
+      caseLede: 'Perusahaan travel di Priangan Timur dengan beberapa merek layanan. Saya memegang identitas visual, website, dan konten media sosialnya selama hampir satu tahun.',
+      caseP: 'Tantangannya: empat merek travel (FTB Family Trans, Butuh Travel, Travel Priangan Timur, dan Best Moment Travel) harus tampil beda tapi tetap terasa satu keluarga, dan semuanya perlu bisa dipesan lewat website.',
+      caseLi1: 'Merancang logo, kop surat, kartu nama, dan amplop untuk Travel Priangan Timur dan Butuh Travel',
+      caseLi2: 'Mendesain dan membangun 4 website dengan WordPress & Elementor, dari konsep UI sampai online',
+      caseLi3: 'Membuat konten feed dan kampanye musiman seperti Mudik Asik dan Promo Mudik',
+      caseLi4: 'Menulis 300+ artikel SEO yang membawa banyak kata kunci ke halaman pertama Google',
+      fact1: 'merek & website', fact2: 'artikel SEO', fact3: 'followers IG, naik dari 1.000',
+      otherTag: 'Proyek Klien & Personal', otherTitle: 'Poster, konten, merchandise',
+      otherLede: 'Desain untuk UMKM, komunitas, dan brand lokal: promo produk, konten rental kostum, acara Ramadan, sampai kaos.',
+      portraitLoc: 'Ciamis, Jabar', aboutTag: 'Tentang Saya',
+      aboutBig: 'Saya terbiasa mendesain untuk <span class="hl">pasar</span>: template harus menarik di detik pertama, gampang diedit pembeli, dan tetap rapi di ukuran apa pun.',
+      aboutLede: 'Lulusan Multimedia SMK Al Ihsan Pamarican dan peserta pelatihan Desain Komunikasi Visual (Kartu Prakerja, 2023). Selain desain grafis, saya juga membangun website WordPress, mengelola iklan Google & Meta, dan memproduksi video dengan bantuan AI.',
+      srvHead: 'Yang bisa saya kerjakan',
+      srv1: 'Template media sosial', srv2: 'Poster & flyer', srv2Sub: 'cetak & digital', srv3: 'Identitas brand', srv3Sub: 'logo, stationery',
+      srv4: 'Desain website', srv5: 'Menu & undangan', srv5Sub: 'siap cetak', srv6: 'Konten video',
+      expHead: 'Perjalanan',
+      exp1Date: '2023 – kini', exp1Role: 'Desainer template & kreator konten', exp1Sub: 'Freelance · kontributor VistaCreate, Adobe Stock & Shutterstock',
+      exp3Role: 'Staf Desain Grafis (PKL)',
+      contactTag: 'Kontak', contactTitle: 'Punya proyek? <em>Ayo ngobrol.</em>',
+      contactLede: 'Untuk template, konten promo, identitas brand, atau website. Saya biasanya membalas dalam satu hari.',
+      copyEmail: 'Salin email', copyPhone: 'Salin nomor', openWa: 'Buka WhatsApp',
+      locLabel: 'Lokasi', locVal: 'Ciamis, Jawa Barat', remoteBadge: 'Bisa kerja remote',
+      footerTagline: 'Desain grafis · Template · Identitas brand · Website',
+      lbClose: 'Tutup', curLabel: 'LIHAT',
+      copiedPrefix: 'Tersalin: ', copyFallback: 'Teks sudah dipilih, tekan Ctrl+C untuk menyalin',
+      langToast: 'Bahasa diubah ke Indonesia',
+      cats: { event: 'Event & Musik', fashion: 'Fashion & Beauty', food: 'Kuliner', biz: 'Bisnis & Jasa', season: 'Musiman', wed: 'Pernikahan' },
+      formats: { ig: 'IG Post', igv: 'IG Vertikal', st: 'IG Story', fb: 'FB Post', po: 'Poster', inv: 'Undangan', menu: 'Menu', ban: 'Banner', yt: 'YouTube Thumbnail', tw: 'Twitch Banner' },
+      kitDescs: [
+        'Konser akustik dengan headline kuning tebal di atas hitam pekat. Teks "MUSIC" raksasa di latar memberi tekstur tanpa mengganggu foto.',
+        'Festival EDM dengan cahaya neon biru-ungu. Judul miring dan aksen bintang menjaga kesan energik di setiap ukuran.',
+        'Butik fashion dengan blok merah-hitam ala editorial majalah dan serif elegan. Set ini juga punya label produk siap cetak.'
+      ]
+    },
+    en: {
+      metaDesc: 'Graphic design portfolio of Saeful Rizki DS: 200+ templates sold on VistaCreate, Adobe Stock motion graphics, brand identity, and websites.',
+      navKit: 'Brand Kit', navTpl: 'Templates', navMotion: 'Motion', navCase: 'Case Study', navAbout: 'About', navContact: 'Contact Me',
+      heroKicker: 'Graphic Designer <span>/</span> VistaCreate &amp; Adobe Stock Contributor <span>/</span> Indonesia',
+      heroLede: 'Graphic designer based in West Java, Indonesia. I craft social media templates, posters, brand identities, and websites. <span class="hl">200+ of my templates have been sold</span> and used worldwide via VistaCreate.',
+      ctaWorks: 'View Works', ctaCollab: 'Work With Me',
+      phSold: 'sold', phSets: 'sets', phWorks: 'works', phBio: 'Graphic designer · template creator', storyTime: '2h', stampSub: '200+ templates',
+      stat1: 'templates sold on VistaCreate marketplace',
+      stat2: 'company websites launched in 4 months',
+      stat3: 'client Instagram follower growth',
+      stat4: 'years in graphic design & multimedia',
+      wallTitle: '<span class="count">133</span> designs in the Sold tab.',
+      wallSub: 'Every work scrolling below has been sold on VistaCreate. Hover to pause.',
+      kitTag: 'Brand Kit Templates', kitTitle: 'One style, every format',
+      kitLede: 'Three template sets built as unified visual systems. Colors, typography, and layout stay consistent across posters, stories, feeds, and event covers. Every size in each set has been sold.',
+      kitSetPrefix: 'Set · ', kitSetSuffix: ' formats',
+      tplTag: 'Template Marketplace', tplTitle: 'Selling globally',
+      tplLede: '70 curated picks from 200+ templates sold on VistaCreate. Each design passed VistaCreate curation and was purchased and customized by users worldwide. Shown in real-world mockups.',
+      tplNote: '<strong>Status: Sold.</strong> Every work in this section has been sold as an editable template on VistaCreate.',
+      tplCaption: (t, n) => `${t} · editable ${n} template`,
+      chipAll: 'All',
+      moreText: (n, left) => `Show ${n} more works (${left} left)`,
+      motionTitle: 'Illustrations in motion',
+      motionLede: 'Beyond templates, I also contribute motion graphics on Adobe Stock. Ready-to-use vertical loops for Reels and Stories: Ramadan, Lunar New Year, Christmas, Valentine, and winter themes.',
+      motionCta: 'View all on Adobe Stock',
+      motionMeta: 'Vertical loop · Adobe Stock',
+      caseTag: 'Case Study',
+      caseLede: 'A regional travel company in West Java operating multiple service sub-brands. I handled visual identity, web development, and social media content for nearly a year.',
+      caseP: 'The challenge: four travel brands (FTB Family Trans, Butuh Travel, Travel Priangan Timur, and Best Moment Travel) needed distinct identities that still felt like one family, each bookable online.',
+      caseLi1: 'Designed logos, letterheads, business cards, and envelopes for Travel Priangan Timur and Butuh Travel',
+      caseLi2: 'Designed and built 4 websites with WordPress & Elementor from UI concept to launch',
+      caseLi3: 'Created Instagram feed content and seasonal campaigns including Mudik Asik and Promo Mudik',
+      caseLi4: 'Wrote 300+ SEO articles ranking key search terms on the first page of Google',
+      fact1: 'brands & websites', fact2: 'SEO articles', fact3: 'IG followers, up from 1,000',
+      otherTag: 'Client & Personal Projects', otherTitle: 'Posters, social, merch',
+      otherLede: 'Design work for local SMEs, communities, and brands: product promos, costume rental content, Ramadan events, and apparel.',
+      portraitLoc: 'West Java, ID', aboutTag: 'About Me',
+      aboutBig: 'I design for the <span class="hl">market</span>: templates need to hook viewers in the first second, stay easy to edit, and look sharp at any size.',
+      aboutLede: 'Multimedia graduate from SMK Al Ihsan Pamarican and Visual Communication Design trainee (Kartu Prakerja, 2023). Alongside graphic design, I build WordPress sites, run Google & Meta ads, and produce AI-assisted video content.',
+      srvHead: 'What I can do',
+      srv1: 'Social media templates', srv2: 'Posters & flyers', srv2Sub: 'print & digital', srv3: 'Brand identity', srv3Sub: 'logo, stationery',
+      srv4: 'Website design', srv5: 'Menus & invitations', srv5Sub: 'print-ready', srv6: 'Video content',
+      expHead: 'Experience',
+      exp1Date: '2023 – present', exp1Role: 'Template designer & content creator', exp1Sub: 'Freelance · VistaCreate, Adobe Stock & Shutterstock contributor',
+      exp3Role: 'Graphic Design Intern',
+      contactTag: 'Contact', contactTitle: 'Got a project? <em>Let’s talk.</em>',
+      contactLede: 'For templates, promotional content, brand identity, or websites. I usually reply within one day.',
+      copyEmail: 'Copy email', copyPhone: 'Copy number', openWa: 'Open WhatsApp',
+      locLabel: 'Location', locVal: 'Ciamis, West Java, ID', remoteBadge: 'Available for remote work',
+      footerTagline: 'Graphic design · Templates · Brand identity · Websites',
+      lbClose: 'Close', curLabel: 'VIEW',
+      copiedPrefix: 'Copied: ', copyFallback: 'Text selected, press Ctrl+C to copy',
+      langToast: 'Language switched to English',
+      cats: { event: 'Events & Music', fashion: 'Fashion & Beauty', food: 'Food & Drink', biz: 'Business & Services', season: 'Seasonal', wed: 'Wedding' },
+      formats: { ig: 'IG Post', igv: 'IG Portrait', st: 'IG Story', fb: 'FB Post', po: 'Poster', inv: 'Invitation', menu: 'Menu', ban: 'Banner', yt: 'YouTube Thumbnail', tw: 'Twitch Banner' },
+      kitDescs: [
+        'Acoustic concert set with bold yellow headlines over deep black. Oversized background "MUSIC" typography adds texture without competing with photography.',
+        'EDM festival set with electric blue-violet neon glow. Italic headlines and star accents keep the energy consistent across every format.',
+        'Fashion boutique set featuring editorial red-and-black blocks paired with refined serifs, complete with a print-ready product tag.'
+      ]
+    }
   };
+
+  let lang = (() => {
+    try {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q === 'en' || q === 'id') { localStorage.setItem('srds-lang', q); return q; }
+      const s = localStorage.getItem('srds-lang');
+      if (s === 'en' || s === 'id') return s;
+    } catch (_) {}
+    return 'id';
+  })();
+  const L = () => I18N[lang];
+
+  const FSIZES = {
+    ig: '1080×1080', igv: '1080×1350', st: '1080×1920', fb: '940×788',
+    po: '18×24 in', inv: '4.6×7.2 in', menu: 'A4', ban: 'Web',
+    yt: '1280×720', tw: '1200×480'
+  };
+  const fmtInfo = fm => [L().formats[fm], FSIZES[fm]];
   const MOCK = { ig: 'post', igv: 'post', fb: 'post', st: 'phone', po: 'poster', inv: 'poster', menu: 'tape', ban: 'browser', yt: 'browser', tw: 'browser' };
   const URLS = { yt: 'youtube.com/watch', tw: 'twitch.tv/channel', ban: 'vistacreate.com/templates' };
   const icon = (id, cls='') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
@@ -632,7 +780,7 @@ dialog.lb button:hover { background: #E6007E; }
         ${img}
         <div class="acts">${icon('heart','liked')}${icon('chat')}${icon('send')}${icon('save','save')}</div>
         <div class="cap"><b>${esc(opt.handle || 'srds.template')}</b> ${esc(opt.caption || alt)}</div></div>`;
-    if (kind === 'phone') return `<div class="m-phone lift"><div class="scr">${img}${opt.raw ? '' : `<div class="story-top"><div class="prog"><i></i><i></i><i></i></div><div class="sbar"><i></i>srds <span>2 j</span></div></div>`}</div></div>`;
+    if (kind === 'phone') return `<div class="m-phone lift"><div class="scr">${img}${opt.raw ? '' : `<div class="story-top"><div class="prog"><i></i><i></i><i></i></div><div class="sbar"><i></i>srds <span>${esc(L().storyTime)}</span></div></div>`}</div></div>`;
     if (kind === 'poster' || kind === 'tape') return `<div class="m-poster ${kind === 'tape' ? 'tape' : ''} lift"><div class="frame"><div>${img}</div></div></div>`;
     if (kind === 'browser') return `<div class="m-browser lift"><div class="tb"><i></i><i></i><i></i><span>${esc(opt.url || 'vistacreate.com/templates')}</span></div>${img}</div>`;
     return `<div class="m-sheet lift ${opt.cls || ''}">${img}</div>`;
@@ -642,30 +790,29 @@ dialog.lb button:hover { background: #E6007E; }
 
   // ---- brand kit sets ----
   const K = [
-    ['Live Music', 'Konser akustik dengan headline kuning tebal di atas hitam pekat. Teks "MUSIC" raksasa di latar memberi tekstur tanpa mengganggu foto.',
-      ['#111111','#F6C400','#FFFFFF','#6B4E3D'],
+    ['Live Music', ['#111111','#F6C400','#FFFFFF','#6B4E3D'],
       [['007','po',540,720],['004','st',405,720],['006','igv',576,720],['003','ig',720,720],['005','fb',720,604],['008',['FB Event Cover','1920×1080'],720,405]]],
-    ['Music Festival', 'Festival EDM dengan cahaya neon biru-ungu. Judul miring dan aksen bintang menjaga kesan energik di setiap ukuran.',
-      ['#0A1248','#2B4BEA','#8FE3FF','#FFFFFF'],
+    ['Music Festival', ['#0A1248','#2B4BEA','#8FE3FF','#FFFFFF'],
       [['010','po',540,720],['013','st',405,720],['012','igv',576,720],['014','ig',720,720],['011','fb',720,604],['009',['FB Event Cover','1920×1080'],720,405]]],
-    ['Fashion Boutique', 'Butik fashion dengan blok merah-hitam ala editorial majalah dan serif elegan. Set ini juga punya label produk siap cetak.',
-      ['#C4141B','#0E0E0E','#FFFFFF','#5A3A2E'],
+    ['Fashion Boutique', ['#C4141B','#0E0E0E','#FFFFFF','#5A3A2E'],
       [['027','po',540,720],['023','st',405,720],['024','igv',576,720],['025','ig',720,720],['026','fb',720,604],['028',['Label','6×4 in'],720,480]]]
   ];
-  document.getElementById('kits').innerHTML = K.map(([t, d, cols, items]) => `
-    <article class="kit">
-      <div class="kit-head">
-        <div class="t"><span class="tag">Set · ${items.length} format</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>
-        <div class="swatches" aria-label="Palet warna">${cols.map(c => `<span class="sw"><i style="background:${c}"></i><span class="mono">${c}</span></span>`).join('')}</div>
-      </div>
-      <div class="formats">${items.map(([f, fm, w, h]) => {
-        const [n, s] = Array.isArray(fm) ? fm : F[fm];
-        return `<button class="fmt" style="--r:${(w / h).toFixed(3)}" data-cap="${esc(t)} · ${esc(n)}" data-meta="${esc(n + ' · ' + s)}"><img class="w-img" src="img/vc-${f}.jpg" width="${w}" height="${h}" alt="${esc(t)}, format ${esc(n)}" loading="lazy"><span><b>${esc(n)}</b>${esc(s)}</span></button>`;
-      }).join('')}</div>
-    </article>`).join('');
+  const renderKits = () => {
+    const t = L();
+    document.getElementById('kits').innerHTML = K.map(([title, cols, items], idx) => `
+      <article class="kit">
+        <div class="kit-head">
+          <div class="t"><span class="tag">${t.kitSetPrefix}${items.length}${t.kitSetSuffix}</span><h3>${esc(title)}</h3><p>${esc(t.kitDescs[idx])}</p></div>
+          <div class="swatches" aria-label="Color palette">${cols.map(c => `<span class="sw"><i style="background:${c}"></i><span class="mono">${c}</span></span>`).join('')}</div>
+        </div>
+        <div class="formats">${items.map(([f, fm, w, h]) => {
+          const [n, s] = Array.isArray(fm) ? fm : fmtInfo(fm);
+          return `<button class="fmt" style="--r:${(w / h).toFixed(3)}" data-cap="${esc(title)} · ${esc(n)}" data-meta="${esc(n + ' · ' + s)}"><img class="w-img" src="img/vc-${f}.jpg" width="${w}" height="${h}" alt="${esc(title)}, ${esc(n)}" loading="lazy"><span><b>${esc(n)}</b>${esc(s)}</span></button>`;
+        }).join('')}</div>
+      </article>`).join('');
+  };
 
   // ---- template board ----
-  const C = { event: 'Event & Musik', fashion: 'Fashion & Beauty', food: 'Kuliner', biz: 'Bisnis & Jasa', season: 'Musiman', wed: 'Pernikahan' };
   const W = [
     ['000','The Gift of Self-Care','po','fashion',540,720],
     ['047','Mastering AI Workshop','ig','biz',720,720],
@@ -739,18 +886,47 @@ dialog.lb button:hover { background: #E6007E; }
     ['021','New Post Alert: Retro','st','biz',405,720]
   ];
   const board = document.getElementById('board');
-  board.innerHTML = W.map(([f, t, fm, cat, w, h]) => {
-    const [n, s] = F[fm];
-    return work(mock(MOCK[fm], `img/vc-${f}.jpg`, w, h, t, { caption: `${t} · template ${n} siap edit`, url: URLS[fm] }), t, `${n} · ${s}`, `data-cat="${cat}"`);
-  }).join('');
+  const chips = document.getElementById('chips');
+  const moreBtn = document.getElementById('more');
+  const STEP = 24; let limit = STEP, curCat = 'all';
+  try { const k = localStorage.getItem('srds-filter'); if (k) curCat = k; } catch (_) {}
 
-  // sold wall: semua thumbnail dari tab Sold, dua baris berlawanan arah
+  const counts = W.reduce((a, x) => (a[x[3]] = (a[x[3]] || 0) + 1, a), {});
+  const apply = () => {
+    let n = 0, total = 0;
+    board.querySelectorAll('.work').forEach(a => {
+      const match = curCat === 'all' || a.dataset.cat === curCat;
+      if (match) total++;
+      a.hidden = !(match && n++ < limit);
+    });
+    const left = total - Math.min(limit, total);
+    moreBtn.parentElement.hidden = left <= 0;
+    moreBtn.textContent = L().moreText(Math.min(left, STEP), left);
+  };
+  const renderBoard = () => {
+    board.innerHTML = W.map(([f, t, fm, cat, w, h]) => {
+      const [n, s] = fmtInfo(fm);
+      return work(mock(MOCK[fm], `img/vc-${f}.jpg`, w, h, t, { caption: L().tplCaption(t, n), url: URLS[fm] }), t, `${n} · ${s}`, `data-cat="${cat}"`);
+    }).join('');
+    const C = L().cats;
+    const list = [['all', L().chipAll, W.length], ...Object.keys(C).map(k => [k, C[k], counts[k] || 0])];
+    chips.innerHTML = list.map(([k, l, n]) => `<button class="chip" id="chip-${k}" data-k="${k}" aria-pressed="${k === curCat}">${l}<span class="n">${n}</span></button>`).join('');
+    apply();
+  };
+  moreBtn.addEventListener('click', () => { limit += STEP; apply(); });
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    curCat = b.dataset.k; limit = STEP; apply();
+    try { localStorage.setItem('srds-filter', curCat); } catch (_) {}
+  });
+
+  // sold wall & hero plane (language-independent visuals)
   const ids = Array.from({ length: 134 }, (_, i) => String(i).padStart(3, '0')).filter(x => x !== '095');
   const half = Math.ceil(ids.length / 2);
   const rowHTML = (list, rev) => `<div class="wall-row${rev ? ' rev' : ''}">${[...list, ...list].map((x, i) => `<img src="img/t/${x}.jpg" alt="" ${i >= list.length ? 'aria-hidden="true"' : ''}>`).join('')}</div>`;
   document.getElementById('wall').innerHTML = rowHTML(ids.slice(0, half)) + rowHTML(ids.slice(half), true);
 
-  // latar hero: 8 kolom karya, tiap kolom diduplikasi agar alirannya mulus
   const shuffled = ids.slice().sort((a, b) => ((+a * 37) % 101) - ((+b * 37) % 101));
   const COLS = 8, PER = 8;
   document.getElementById('plane').innerHTML = Array.from({ length: COLS }, (_, c) => {
@@ -758,72 +934,103 @@ dialog.lb button:hover { background: #E6007E; }
     return `<div class="mcol">${[...pick, ...pick].map(x => `<img src="img/t/${x}.jpg" alt="">`).join('')}</div>`;
   }).join('');
 
-  // tampilkan bertahap
-  const STEP = 24; let limit = STEP, curCat = 'all';
-  const moreBtn = document.getElementById('more');
-  const apply = () => {
-    let n = 0, total = 0;
-    board.querySelectorAll('.work').forEach(a => {
-      const match = curCat === 'all' || a.dataset.cat === curCat;
-      if (match) total++;
-      a.hidden = !(match && n++ < limit) ;
-    });
-    const left = total - Math.min(limit, total);
-    moreBtn.parentElement.hidden = left <= 0;
-    moreBtn.textContent = `Tampilkan ${Math.min(left, STEP)} karya lagi (${left} tersisa)`;
-  };
-  moreBtn.addEventListener('click', () => { limit += STEP; apply(); });
-  apply();
-
-  const chips = document.getElementById('chips');
-  const counts = W.reduce((a, x) => (a[x[3]] = (a[x[3]] || 0) + 1, a), {});
-  const list = [['all', 'Semua', W.length], ...Object.keys(C).map(k => [k, C[k], counts[k] || 0])];
-  chips.innerHTML = list.map(([k, l, n], i) => `<button class="chip" id="chip-${k}" data-k="${k}" aria-pressed="${i === 0}">${l}<span class="n">${n}</span></button>`).join('');
-  chips.addEventListener('click', e => {
-    const b = e.target.closest('.chip'); if (!b) return;
-    chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
-    curCat = b.dataset.k; limit = STEP; apply();
-    const k = curCat;
-    try { localStorage.setItem('srds-filter', k); } catch (_) {}
-  });
-  try { const k = localStorage.getItem('srds-filter'); if (k && k !== 'all') document.getElementById('chip-' + k)?.click(); } catch (_) {}
-
   // ---- motion graphics (Adobe Stock) ----
   const AN = [
-    ['003','Lotus Mandala'],['041','Festival Lampion Bulan'],['062','Gerbang Emas Imlek'],['042','Buket Mawar'],['064','Snow Globe'],['079','Aurora di Perkemahan'],
-    ['047','Lampion 2027'],['045','Be Mine Valentine'],['058','Angpao & Koin Emas'],['090','Kabin Aurora'],['043','Kado Pink'],['066','Lotus Lantern'],
-    ['088','Lampion Merah'],['092','Cokelat Hangat di Jendela'],['050','Imlek Sale'],['087','Rusa & Aurora'],['051','Jendela Salju'],['083','Bulan Imlek']
+    ['003','Lotus Mandala','Lotus Mandala'],
+    ['041','Festival Lampion Bulan','Moon Lantern Festival'],
+    ['062','Gerbang Emas Imlek','Golden Lunar Gate'],
+    ['042','Buket Mawar','Rose Bouquet'],
+    ['064','Snow Globe','Snow Globe'],
+    ['079','Aurora di Perkemahan','Aurora Campfire'],
+    ['047','Lampion 2027','Lanterns 2027'],
+    ['045','Be Mine Valentine','Be Mine Valentine'],
+    ['058','Angpao & Koin Emas','Red Envelopes & Gold Coins'],
+    ['090','Kabin Aurora','Aurora Cabin'],
+    ['043','Kado Pink','Pink Gift Box'],
+    ['066','Lotus Lantern','Lotus Lantern'],
+    ['088','Lampion Merah','Red Lanterns'],
+    ['092','Cokelat Hangat di Jendela','Hot Cocoa by the Window'],
+    ['050','Imlek Sale','Lunar New Year Sale'],
+    ['087','Rusa & Aurora','Reindeer & Aurora'],
+    ['051','Jendela Salju','Snowy Window'],
+    ['083','Bulan Imlek','Lunar Moon']
   ];
-  document.getElementById('anims').innerHTML = AN.map(([f, t]) => work(
-    `<div class="m-anim lift"><span class="loop">Loop</span><img class="w-img" src="img/as/${f}.jpg" width="281" height="500" alt="${esc(t)}" loading="lazy"><div class="pbar"><i></i><span></span></div></div>`,
-    t, 'Animasi vertikal · Adobe Stock')).join('');
+  const renderAnims = () => {
+    const meta = L().motionMeta;
+    document.getElementById('anims').innerHTML = AN.map(([f, idT, enT]) => {
+      const title = lang === 'en' ? enT : idT;
+      return work(
+        `<div class="m-anim lift"><span class="loop">Loop</span><img class="w-img" src="img/as/${f}.jpg" width="281" height="500" alt="${esc(title)}" loading="lazy"><div class="pbar"><i></i><span></span></div></div>`,
+        title, meta);
+    }).join('');
+  };
 
   // ---- case study ----
   const CS = [
-    ['sheet','web-multi',1400,1050,'Website mobile empat merek travel','Mockup iPhone · WordPress'],
-    ['sheet','br-priangan',1400,894,'Logo Travel Priangan Timur','Logo · identitas brand',{cls:'pad'}],
-    ['phone','po-mudik',720,1271,'Kampanye Mudik Asik FTB','IG Story · 1080×1920',{raw:1}],
-    ['sheet','br-stationery',1400,976,'Stationery Travel Priangan Timur','Stationery · kop surat, kartu nama'],
-    ['poster','po-pangandaran',990,1400,'Open Trip Pantai Pangandaran','Poster · A4'],
-    ['sheet','br-butuh',768,284,'Logo Butuh Travel','Logo · lettering',{cls:'dark pad'}],
-    ['browser','web-priangan',1000,600,'Website Travel Priangan Timur','Website · desktop & mobile',{url:'travelregulerpriangantimur.com'}],
-    ['phone','po-promomudik',720,1280,'Promo Mudik, gratis parcel','IG Story · 1080×1920',{raw:1}],
-    ['sheet','sm-ftb-feed',1400,1050,'Feed Instagram FTB Family Trans','Feed IG · mockup smartphone'],
-    ['browser','web-bestmoment',1000,600,'Website Best Moment Travel','Website · desktop & mobile',{url:'bestmomenttravel.com'}],
-    ['browser','web-ftb',1022,600,'Website FTB Family Trans','Website · desktop & mobile',{url:'ftbfamilytravel.com'}]
+    ['sheet','web-multi',1400,1050,['Website mobile empat merek travel','Mobile websites for four travel brands'],['Mockup iPhone · WordPress','iPhone mockup · WordPress']],
+    ['sheet','br-priangan',1400,894,['Logo Travel Priangan Timur','Travel Priangan Timur Logo'],['Logo · identitas brand','Logo · brand identity'],{cls:'pad'}],
+    ['phone','po-mudik',720,1271,['Kampanye Mudik Asik FTB','FTB Homecoming Campaign'],['IG Story · 1080×1920','IG Story · 1080×1920'],{raw:1}],
+    ['sheet','br-stationery',1400,976,['Stationery Travel Priangan Timur','Travel Priangan Timur Stationery'],['Stationery · kop surat, kartu nama','Stationery · letterhead, business card']],
+    ['poster','po-pangandaran',990,1400,['Open Trip Pantai Pangandaran','Pangandaran Beach Open Trip'],['Poster · A4','Poster · A4']],
+    ['sheet','br-butuh',768,284,['Logo Butuh Travel','Butuh Travel Logo'],['Logo · lettering','Logo · lettering'],{cls:'dark pad'}],
+    ['browser','web-priangan',1000,600,['Website Travel Priangan Timur','Travel Priangan Timur Website'],['Website · desktop & mobile','Website · desktop & mobile'],{url:'travelregulerpriangantimur.com'}],
+    ['phone','po-promomudik',720,1280,['Promo Mudik, gratis parcel','Homecoming Promo, Free Gift Pack'],['IG Story · 1080×1920','IG Story · 1080×1920'],{raw:1}],
+    ['sheet','sm-ftb-feed',1400,1050,['Feed Instagram FTB Family Trans','FTB Family Trans Instagram Feed'],['Feed IG · mockup smartphone','IG Feed · smartphone mockup']],
+    ['browser','web-bestmoment',1000,600,['Website Best Moment Travel','Best Moment Travel Website'],['Website · desktop & mobile','Website · desktop & mobile'],{url:'bestmomenttravel.com'}],
+    ['browser','web-ftb',1022,600,['Website FTB Family Trans','FTB Family Trans Website'],['Website · desktop & mobile','Website · desktop & mobile'],{url:'ftbfamilytravel.com'}]
   ];
-  document.getElementById('case').innerHTML = CS.map(([k, f, w, h, t, m, o]) => work(mock(k, `img/${f}.jpg`, w, h, t, o || {}), t, m)).join('');
+  const renderCase = () => {
+    const i = lang === 'en' ? 1 : 0;
+    document.getElementById('case').innerHTML = CS.map(([k, f, w, h, t, m, o]) => work(mock(k, `img/${f}.jpg`, w, h, t[i], o || {}), t[i], m[i])).join('');
+  };
 
   // ---- others ----
   const O = [
-    ['poster','po-ulicandy',993,1400,'Uli Candy: Buy 1 Get 1','Poster promo · klien UMKM'],
-    ['post','sm-hobin',1080,1080,'Couple Set Yoo Hobin & Gaeul','Konten IG · Manhwarentcos.id',{handle:'manhwarentcos.id',sub:'Rental kostum',caption:'Couple set mulai 100K'}],
-    ['post','po-ramadhan',1080,1350,'Marhaban ya Ramadhan','IG Vertikal · 1080×1350',{caption:'Template ucapan Ramadan 1446 H'}],
-    ['sheet','ap-tshirt',1300,827,'Kaos Black Eye','Desain apparel · mockup kaos'],
-    ['post','po-bukber',1080,1080,'Bukber Angkatan 10','Poster acara · 1080×1080',{sub:'Desain acara',caption:'Buka bersama angkatan 10'}],
-    ['post','sm-haneul',1080,1080,'Couple Set Lookism','Konten IG · Manhwarentcos.id',{handle:'manhwarentcos.id',sub:'Rental kostum',caption:'Jaewon High School uniform 100K'}]
+    ['poster','po-ulicandy',993,1400,['Uli Candy: Buy 1 Get 1','Uli Candy: Buy 1 Get 1'],['Poster promo · klien UMKM','Promo poster · SME client']],
+    ['post','sm-hobin',1080,1080,['Couple Set Yoo Hobin & Gaeul','Couple Set Yoo Hobin & Gaeul'],['Konten IG · Manhwarentcos.id','IG Content · Manhwarentcos.id'],{handle:'manhwarentcos.id',sub:['Rental kostum','Costume rental'],caption:['Couple set mulai 100K','Couple set starting at 100K']}],
+    ['post','po-ramadhan',1080,1350,['Marhaban ya Ramadhan','Marhaban ya Ramadhan'],['IG Vertikal · 1080×1350','IG Portrait · 1080×1350'],{caption:['Template ucapan Ramadan 1446 H','Ramadan 1446 H greeting template']}],
+    ['sheet','ap-tshirt',1300,827,['Kaos Black Eye','Black Eye T-Shirt'],['Desain apparel · mockup kaos','Apparel design · t-shirt mockup']],
+    ['post','po-bukber',1080,1080,['Bukber Angkatan 10','Class of 10 Iftar Gathering'],['Poster acara · 1080×1080','Event poster · 1080×1080'],{sub:['Desain acara','Event design'],caption:['Buka bersama angkatan 10','Class of 10 iftar gathering']}],
+    ['post','sm-haneul',1080,1080,['Couple Set Lookism','Couple Set Lookism'],['Konten IG · Manhwarentcos.id','IG Content · Manhwarentcos.id'],{handle:'manhwarentcos.id',sub:['Rental kostum','Costume rental'],caption:['Jaewon High School uniform 100K','Jaewon High School uniform 100K']}]
   ];
-  document.getElementById('others').innerHTML = O.map(([k, f, w, h, t, m, o]) => work(mock(k, `img/${f}.jpg`, w, h, t, o || {}), t, m)).join('');
+  const renderOthers = () => {
+    const i = lang === 'en' ? 1 : 0;
+    document.getElementById('others').innerHTML = O.map(([k, f, w, h, t, m, o]) => {
+      const opt = o ? { ...o, sub: Array.isArray(o.sub) ? o.sub[i] : o.sub, caption: Array.isArray(o.caption) ? o.caption[i] : o.caption } : {};
+      return work(mock(k, `img/${f}.jpg`, w, h, t[i], opt), t[i], m[i]);
+    }).join('');
+  };
+
+  let curSpan = null;
+  const applyLang = (next, notify) => {
+    lang = next === 'en' ? 'en' : 'id';
+    const t = L();
+    document.documentElement.lang = lang;
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute('content', t.metaDesc);
+    document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (t[k]) el.textContent = t[k]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { const k = el.dataset.i18nHtml; if (t[k]) el.innerHTML = t[k]; });
+    document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    if (curSpan) curSpan.textContent = t.curLabel;
+    renderKits();
+    renderBoard();
+    renderAnims();
+    renderCase();
+    renderOthers();
+    if (notify) {
+      try {
+        localStorage.setItem('srds-lang', lang);
+        const u = new URL(location.href);
+        u.searchParams.set('lang', lang);
+        history.replaceState({}, '', u);
+      } catch (_) {}
+      toast(t.langToast);
+    }
+  };
+
+  document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.lang !== lang) applyLang(b.dataset.lang, true);
+  }));
 
   // ---- lightbox ----
   const lb = document.getElementById('lb'), li = document.getElementById('lb-img'), lc = document.getElementById('lb-cap');
@@ -852,8 +1059,8 @@ dialog.lb button:hover { background: #E6007E; }
   const toast = msg => { let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); document.body.appendChild(t); } t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2200); };
   document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
     const el = document.getElementById(b.dataset.copy), txt = el.textContent.trim();
-    const sel = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Teks sudah dipilih, tekan Ctrl+C untuk menyalin'); };
-    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast('Tersalin: ' + txt), sel); else sel();
+    const sel = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast(L().copyFallback); };
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast(L().copiedPrefix + txt), sel); else sel();
   }));
   document.getElementById('yr').textContent = new Date().getFullYear();
 
@@ -887,7 +1094,8 @@ dialog.lb button:hover { background: #E6007E; }
 
   // kursor + efek miring 3D pada mockup (hanya perangkat dengan mouse)
   if (!calm && matchMedia('(pointer: fine)').matches) {
-    const cur = document.createElement('div'); cur.className = 'cur'; cur.innerHTML = '<span>LIHAT</span>'; cur.setAttribute('aria-hidden', 'true'); document.body.appendChild(cur);
+    const cur = document.createElement('div'); cur.className = 'cur'; cur.innerHTML = `<span>${L().curLabel}</span>`; cur.setAttribute('aria-hidden', 'true'); document.body.appendChild(cur);
+    curSpan = cur.querySelector('span');
     addEventListener('pointermove', e => {
       cur.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
       const w = e.target.closest('.work, .fmt');
@@ -905,6 +1113,8 @@ dialog.lb button:hover { background: #E6007E; }
       const l = w.querySelector('.lift'); if (l) l.style.transform = '';
     });
   }
+
+  applyLang(lang, false);
 })();
 </script>
 
