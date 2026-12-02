@@ -137,6 +137,22 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (max-width: 1000px) { .anims { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .anims { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
 
+/* talking-head video editing */
+.vids { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.vcard { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.vphone .scr video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+.vbadge { position: absolute; top: 18px; left: 16px; z-index: 2; pointer-events: none; background: var(--yellow); color: #0D0D12; border: 1.5px solid #0D0D12; font: 700 10px/1 var(--f-mono); letter-spacing: .06em; padding: 4px 6px; text-transform: uppercase; }
+.vswitch { display: grid; grid-template-columns: 1fr 1fr; border: var(--b); background: var(--sheet); box-shadow: 4px 4px 0 var(--hard); }
+.vswitch button { border: 0; background: transparent; color: var(--ink); font-family: var(--f-mono); font-size: 11px; font-weight: 700; padding: 10px 6px; min-height: 40px; cursor: pointer; text-transform: uppercase; letter-spacing: .04em; }
+.vswitch button + button { border-left: var(--b); }
+.vswitch button:hover { background: var(--yellow); color: #0D0D12; }
+.vswitch button[aria-pressed="true"] { background: var(--magenta); color: var(--on-magenta); }
+.vmeta { display: grid; gap: 4px; }
+.vmeta b { font-size: 15px; line-height: 1.3; }
+.vmeta .mono { color: var(--ink-2); }
+@media (max-width: 1000px) { .vids { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .vids { grid-template-columns: minmax(0, 1fr); max-width: 340px; margin-inline: auto; } }
+
 /* kursor */
 .cur { position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--magenta); display: grid; place-items: center; color: var(--on-magenta); font: 800 13px/1 var(--f-display); font-variation-settings: "wdth" 120; letter-spacing: .04em; transition: width .2s cubic-bezier(.2,.8,.2,1), height .2s cubic-bezier(.2,.8,.2,1), margin .2s cubic-bezier(.2,.8,.2,1); }
 .cur span { opacity: 0; transition: opacity .15s; }
@@ -410,6 +426,7 @@ dialog.lb button:hover { background: #E6007E; }
       <li><a href="#brand-kit" data-i18n="navKit">Brand Kit</a></li>
       <li><a href="#template" data-i18n="navTpl">Template</a></li>
       <li><a href="#motion" data-i18n="navMotion">Motion</a></li>
+      <li><a href="#video" data-i18n="navVideo">Video</a></li>
       <li><a href="#studi-kasus" data-i18n="navCase">Studi Kasus</a></li>
       <li><a href="#tentang" data-i18n="navAbout">Tentang</a></li>
       <li class="lang-li" role="group" aria-label="Pilih bahasa / Language">
@@ -514,6 +531,16 @@ dialog.lb button:hover { background: #E6007E; }
       </div>
     </div>
     <div class="anims" id="anims"></div>
+  </div>
+</section>
+
+<section class="block" id="video" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="tag" data-i18n="vidTag">Video Editing · Talking Head</span><h2 data-i18n="vidTitle">Editan yang bikin betah nonton</h2></div>
+      <p class="lede" data-i18n="vidLede">Contoh editing video talking-head vertikal (Reels, TikTok, Shorts) dalam bahasa Indonesia &amp; Inggris: rotoscoping teks di belakang subjek, motion grafis, B-roll infografis, subtitle kinetik, dan sound design. Klik tombol Before / After untuk melihat perbedaannya.</p>
+    </div>
+    <div class="vids" id="vids"></div>
   </div>
 </section>
 
@@ -629,7 +656,10 @@ dialog.lb button:hover { background: #E6007E; }
   const I18N = {
     id: {
       metaDesc: 'Portofolio desain grafis Saeful Rizki DS: template media sosial, poster, identitas brand, dan website.',
-      navKit: 'Brand Kit', navTpl: 'Template', navMotion: 'Motion', navCase: 'Studi Kasus', navAbout: 'Tentang', navContact: 'Hubungi Saya',
+      navKit: 'Brand Kit', navTpl: 'Template', navMotion: 'Motion', navVideo: 'Video', navCase: 'Studi Kasus', navAbout: 'Tentang', navContact: 'Hubungi Saya',
+      vidTag: 'Video Editing · Talking Head', vidTitle: 'Editan yang bikin betah nonton',
+      vidLede: 'Contoh editing video talking-head vertikal (Reels, TikTok, Shorts) dalam bahasa Indonesia & Inggris: rotoscoping teks di belakang subjek, motion grafis, B-roll infografis, subtitle kinetik, dan sound design. Klik tombol Before / After untuk melihat perbedaannya.',
+      vidFinal: 'Hasil Edit', vidBA: 'Before / After',
       heroKicker: 'Desainer Grafis <span>/</span> Kontributor VistaCreate &amp; Adobe Stock <span>/</span> Ciamis, ID',
       heroLede: 'Desainer grafis dari Ciamis, Jawa Barat. Saya membuat template media sosial, poster, identitas brand, dan website. <span class="hl">200+ template saya sudah terjual</span> dan dipakai orang dari berbagai negara lewat VistaCreate.',
       ctaWorks: 'Lihat Karya', ctaCollab: 'Ajak Kerja Sama',
@@ -690,7 +720,10 @@ dialog.lb button:hover { background: #E6007E; }
     },
     en: {
       metaDesc: 'Graphic design portfolio of Saeful Rizki DS: 200+ templates sold on VistaCreate, Adobe Stock motion graphics, brand identity, and websites.',
-      navKit: 'Brand Kit', navTpl: 'Templates', navMotion: 'Motion', navCase: 'Case Study', navAbout: 'About', navContact: 'Contact Me',
+      navKit: 'Brand Kit', navTpl: 'Templates', navMotion: 'Motion', navVideo: 'Video', navCase: 'Case Study', navAbout: 'About', navContact: 'Contact Me',
+      vidTag: 'Video Editing · Talking Head', vidTitle: 'Edits built for retention',
+      vidLede: 'Vertical talking-head video edits (Reels, TikTok, Shorts) in English & Indonesian: subject-masked typography, motion graphics, editorial B-roll, kinetic captions, and sound design. Toggle Before / After on any video to compare.',
+      vidFinal: 'Final Edit', vidBA: 'Before / After',
       heroKicker: 'Graphic Designer <span>/</span> VistaCreate &amp; Adobe Stock Contributor <span>/</span> Indonesia',
       heroLede: 'Graphic designer based in West Java, Indonesia. I craft social media templates, posters, brand identities, and websites. <span class="hl">200+ of my templates have been sold</span> and used worldwide via VistaCreate.',
       ctaWorks: 'View Works', ctaCollab: 'Work With Me',
@@ -965,6 +998,59 @@ dialog.lb button:hover { background: #E6007E; }
     }).join('');
   };
 
+  // ---- talking-head video editing ----
+  const TH = [
+    { id: 'th-ai', badge: 'EN · 0:20', poster: 'video/th-ai.jpg', edit: 'video/th-ai-edit.mp4', ba: 'video/th-ai-ba.mp4',
+      title: ['AI Bakal Lampaui Kecerdasan Manusia', 'AI Will Surpass Human Intelligence'],
+      meta: ['Talking-head · English edit', 'Talking-head · English edit'] },
+    { id: 'th-bank', badge: 'EN · 0:53', poster: 'video/th-bank.jpg', edit: 'video/th-bank-edit.mp4', ba: 'video/th-bank-ba.mp4',
+      title: ['Kenapa Bank & Broker Gak Pernah Suruh Jual', 'Why Banks & Brokers Never Tell You to Sell'],
+      meta: ['Talking-head · English edit', 'Talking-head · English edit'] },
+    { id: 'th-who', badge: 'ID · 0:38', poster: 'video/th-who.jpg', edit: 'video/th-who-edit.mp4', ba: 'video/th-who-ba.mp4',
+      title: ['4 Prioritas Utama Hidup Sehat Versi WHO', 'WHO’s 4 Top Priorities for a Healthy Life'],
+      meta: ['Talking-head · Indonesian edit', 'Talking-head · Indonesian edit'] },
+    { id: 'th-rupiah', badge: 'ID · 0:41', poster: 'video/th-rupiah.jpg', edit: 'video/th-rupiah-edit.mp4', ba: 'video/th-rupiah-ba.mp4',
+      title: ['Kalau Rupiah Tembus 20 Ribu, Siapa yang Panik?', 'If the Rupiah Hits 20,000, Who Panics?'],
+      meta: ['Talking-head · Indonesian edit', 'Talking-head · Indonesian edit'] }
+  ];
+  const vidsEl = document.getElementById('vids');
+  const renderVids = () => {
+    const i = lang === 'en' ? 1 : 0, t = L();
+    vidsEl.innerHTML = TH.map(v => `
+      <article class="vcard" data-vid="${v.id}">
+        <div class="m-phone vphone">
+          <div class="scr">
+            <span class="vbadge">${esc(v.badge)}</span>
+            <video controls playsinline preload="none" poster="${v.poster}" src="${v.edit}"></video>
+          </div>
+        </div>
+        <div class="vswitch" role="group" aria-label="Video version">
+          <button type="button" data-mode="edit" aria-pressed="true">${esc(t.vidFinal)}</button>
+          <button type="button" data-mode="ba" aria-pressed="false">${esc(t.vidBA)}</button>
+        </div>
+        <div class="vmeta">
+          <b>${esc(v.title[i])}</b>
+          <span class="mono">${esc(v.meta[i])}</span>
+        </div>
+      </article>`).join('');
+  };
+  vidsEl.addEventListener('click', e => {
+    const btn = e.target.closest('.vswitch button'); if (!btn) return;
+    const card = btn.closest('.vcard'), item = TH.find(x => x.id === card.dataset.vid); if (!item) return;
+    const mode = btn.dataset.mode, video = card.querySelector('video');
+    card.querySelectorAll('.vswitch button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    const nextSrc = mode === 'ba' ? item.ba : item.edit;
+    if (video.getAttribute('src') !== nextSrc) {
+      video.setAttribute('src', nextSrc);
+      video.load();
+      video.play().catch(() => {});
+    }
+  });
+  vidsEl.addEventListener('play', e => {
+    if (e.target.tagName !== 'VIDEO') return;
+    vidsEl.querySelectorAll('video').forEach(v => { if (v !== e.target && !v.paused) v.pause(); });
+  }, true);
+
   // ---- case study ----
   const CS = [
     ['sheet','web-multi',1400,1050,['Website mobile empat merek travel','Mobile websites for four travel brands'],['Mockup iPhone · WordPress','iPhone mockup · WordPress']],
@@ -1015,6 +1101,7 @@ dialog.lb button:hover { background: #E6007E; }
     renderKits();
     renderBoard();
     renderAnims();
+    renderVids();
     renderCase();
     renderOthers();
     if (notify) {
